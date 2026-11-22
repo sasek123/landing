@@ -1,0 +1,23 @@
+{
+  "_help": "One entry per firm. The link is /p/<slug>. Keep a random suffix in the slug so links can't be guessed. industry: vyroba | logistika | nehnutelnosti | zdravotnictvo. sites: their real site towns, pilotSite: the one we audit for free, pilotIn: the same in Slovak locative, e.g. \"v Trnave\" (used in the headline). greeting/note are written by you, personally. validUntil: DD. MM. YYYY.",
+  "prospects": [
+    {
+      "slug": "demo-7q4m",
+      "lang": "sk",
+      "company": "Demo Industries s.r.o.",
+      "contact": "Ing. Peter Novák",
+      "greeting": "Dobrý deň, pán Novák,",
+      "industry": "vyroba",
+      "sites": [
+        "Trnava",
+        "Nitra",
+        "Žilina",
+        "Senec"
+      ],
+      "pilotSite": "Trnava",
+      "pilotIn": "v Trnave",
+      "validUntil": "19. 12. 2026",
+      "note": "Videl som, že ste tento rok otvorili halu v Senci. Pri rozširovaní sa revízie rozpadajú medzi dodávateľov najčastejšie, preto sme túto stránku pripravili práve pre vás. Prvú prevádzku spravíme zadarmo a výsledok vám ostane, aj keď s nami ďalej nepôjdete."
+    }
+  ]
+}

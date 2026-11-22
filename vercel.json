@@ -1,0 +1,4 @@
+{
+  "rewrites": [{ "source": "/p/:slug", "destination": "/p/:slug/index.html" }],
+  "headers": [{ "source": "/p/(.*)", "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }] }]
+}

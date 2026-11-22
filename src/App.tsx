@@ -5,6 +5,7 @@ import { ToastStack, ToastStackProvider, useToastStack } from "./vendor/arc/toas
 import { DitherGradient } from "./vendor/componentry/dither-gradient";
 import { StickyScrollCards } from "./vendor/componentry/sticky-scroll-cards";
 import { SplitFlapBoard } from "./split-flap";
+export { SplitFlapBoard };
 import { VelocityTabs } from "@/components/ui/velocity-tabs";
 import { SpringSlider } from "@/components/ui/spring-slider";
 import { HalftoneAreaChart } from "@/components/ui/halftone-area-chart";
@@ -14,7 +15,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Select, SelectItem, SelectPopup, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Button } from "@/components/ui/button";
 
-const EMAIL = "admin@arcane-equity.com";
+export const EMAIL = "admin@arcane-equity.com";
 const SCORE = { before: 61, after: 98 };
 
 function useReducedMotion() {
@@ -29,8 +30,12 @@ function useReducedMotion() {
   return r;
 }
 
-function Statement({ lang }: { lang: Lang }) {
+export type StatementData = { rows: typeof ROWS; names: string[]; company: string; meta: string };
+
+export function Statement({ lang, data }: { lang: Lang; data?: StatementData }) {
   const t = copy[lang].stmt;
+  const ROWS_ = data?.rows ?? ROWS;
+  const NAMES = data?.names ?? ROW_NAMES[lang];
   const reduced = useReducedMotion();
   const [after, setAfter] = useState(false);
   const [resolved, setResolved] = useState(0); // rows already switched to "after"
@@ -45,20 +50,20 @@ function Statement({ lang }: { lang: Lang }) {
     setAfter(toAfter);
     const target = toAfter ? SCORE.after : SCORE.before;
     dismiss();
-    if (instant || reduced) { setResolved(toAfter ? ROWS.length : 0); setScore(target); return; }
-    const from = toAfter ? 0 : ROWS.length;
+    if (instant || reduced) { setResolved(toAfter ? ROWS_.length : 0); setScore(target); return; }
+    const from = toAfter ? 0 : ROWS_.length;
     const gap = 420;
-    ROWS.forEach((r, i) => {
+    ROWS_.forEach((r, i) => {
       timers.current.push(window.setTimeout(() => {
         setResolved(toAfter ? i + 1 : from - i - 1);
         if (toAfter && r.before !== "ok") {
-          toast({ type: "success", title: copy[lang].toastTitle, description: `${r.code} · ${ROW_NAMES[lang][i]} · ${copy[lang].toastNext} ${r.dueAfter}`, duration: 3200 });
+          toast({ type: "success", title: copy[lang].toastTitle, description: `${r.code} · ${NAMES[i]} · ${copy[lang].toastNext} ${r.dueAfter}`, duration: 3200 });
         }
       }, 160 + i * gap));
     });
     // the score moves in a few steps, the Arc counter rolls each digit
     const marks = [0.35, 0.7, 1];
-    marks.forEach((m, k) => timers.current.push(window.setTimeout(() => setScore(Math.round(score + (target - score) * m)), 160 + (k + 1) * (ROWS.length * gap) / marks.length)));
+    marks.forEach((m, k) => timers.current.push(window.setTimeout(() => setScore(Math.round(score + (target - score) * m)), 160 + (k + 1) * (ROWS_.length * gap) / marks.length)));
   }
 
   // one orchestrated moment: the statement reconciles itself once after load
@@ -69,8 +74,8 @@ function Statement({ lang }: { lang: Lang }) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [reduced]);
 
-  const rowState = (i: number): Status => (i < resolved ? ROWS[i].after : ROWS[i].before);
-  const late = ROWS.filter((_, i) => rowState(i) !== "ok").length;
+  const rowState = (i: number): Status => (i < resolved ? ROWS_[i].after : ROWS_[i].before);
+  const late = ROWS_.filter((_, i) => rowState(i) !== "ok").length;
 
   return (
     <div className="stmt-wrap">
@@ -78,14 +83,14 @@ function Statement({ lang }: { lang: Lang }) {
       <header className="stmt-head">
         <div>
           <p className="stmt-title">{t.title}</p>
-          <p className="stmt-co">{t.company} <span>({t.sample})</span></p>
-          <p className="stmt-meta">{t.foot}</p>
+          <p className="stmt-co">{data?.company ?? t.company} <span>({t.sample})</span></p>
+          <p className="stmt-meta">{data?.meta ?? t.foot}</p>
         </div>
         <div className="stmt-score">
           <span className="lbl">{t.score}</span>
           <span className="val num"><AnimatedCounter value={score} locale="en-US" suffix="%" /></span>
           <span className="bar" aria-hidden="true"><i style={{ width: `${score}%` }} /></span>
-          <span className="sr-only">{late} / {ROWS.length}</span>
+          <span className="sr-only">{late} / {ROWS_.length}</span>
         </div>
       </header>
       <table className="stmt-table">
@@ -93,11 +98,11 @@ function Statement({ lang }: { lang: Lang }) {
           <tr>{t.cols.map((c, i) => <th key={c} className={i >= 2 ? "r" : ""}>{c}</th>)}</tr>
         </thead>
         <tbody>
-          {ROWS.map((r, i) => {
+          {ROWS_.map((r, i) => {
             const s = rowState(i);
             return (
               <tr key={r.code} className={s === "ok" && i < resolved && r.before !== "ok" ? "is-fixed" : ""}>
-                <td><span className="code">{r.code}</span>{ROW_NAMES[lang][i]}</td>
+                <td><span className="code">{r.code}</span>{NAMES[i]}</td>
                 <td>{r.site}</td>
                 <td className="r num">{i < resolved ? r.dueAfter : r.due}</td>
                 <td className="r"><span className={"st st-" + s}>{t.status[s]}</span></td>
@@ -343,7 +348,7 @@ function ComplianceChart({ lang }: { lang: Lang }) {
   );
 }
 
-function ReadinessCheck({ lang }: { lang: Lang }) {
+export function ReadinessCheck({ lang, onUse }: { lang: Lang; onUse?: (summary: string) => void }) {
   const c = copy[lang].check;
   const [ans, setAns] = useState<(boolean | null)[]>([null, null, null, null, null]);
   const answered = ans.filter((a) => a !== null).length;
@@ -352,6 +357,7 @@ function ReadinessCheck({ lang }: { lang: Lang }) {
   const tier = score <= 2 ? 0 : score <= 4 ? 1 : 2;
   const set = (i: number, v: string) => setAns((a) => a.map((x, j) => (j === i ? v === "y" : x)));
   const use = () => {
+    if (onUse) return onUse(c.summary(c.qs.filter((_, i) => ans[i]), c.qs.filter((_, i) => ans[i] === false)));
     const el = document.getElementById("contact-message") as HTMLTextAreaElement | null;
     if (el) el.value = c.summary(c.qs.filter((_, i) => ans[i]), c.qs.filter((_, i) => ans[i] === false));
     document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" });
