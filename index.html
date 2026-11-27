@@ -521,6 +521,39 @@ input[type=range]::-moz-range-thumb{width:28px;height:28px;border:0;border-radiu
 .waf .dt{position:absolute;top:8px;left:38px;width:10px;height:10px;border-radius:50%;background:#30D158;border:2px solid #1C1C1E}
 @media (max-width:640px){.waf{right:14px;height:52px;font-size:14px}}
 @media (prefers-reduced-motion:reduce){.waf{transition:none}}
+
+/* responsive pass v7: fluid adjustments for phones, foldables and tablets */
+.lead{font-size:clamp(17px,.6vw + 14.5px,19px)}
+.pz .per{font-size:.5em;font-weight:600;letter-spacing:-.01em;color:var(--lts);white-space:nowrap}
+.pz .amt{white-space:nowrap}
+.scr small{font-size:max(11px,1em*.83)}
+.alt2 a,#mailaudit{display:inline-block;padding-block:8px}
+.rr span{white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:break-word}
+.wtag{flex-wrap:wrap;row-gap:8px}
+.wtag em{white-space:nowrap}
+.wk{container-type:inline-size}
+@container (max-width:330px){.flow{gap:5px;grid-template-columns:auto minmax(8px,1fr) auto minmax(8px,1fr) auto}.fn{padding:6px 8px;font-size:11.5px;gap:5px}.fn svg{display:none}}
+@container (max-width:270px){.fn{padding:5px 7px;font-size:11px}}
+@media (max-width:640px){
+ .btn{white-space:normal;text-align:center;line-height:1.25;padding:12px 22px;max-width:100%}
+ .cbtns{flex-direction:column;align-items:stretch}
+ .cbtns .btn,.jsave .btn{width:100%;justify-self:stretch}
+ .waf{width:56px;height:56px;padding:0;justify-content:center;right:max(14px,env(safe-area-inset-right))}
+ .waf>span[data-t]{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+ .waf .dt{left:auto;right:9px;top:9px}
+ .final .lk{font-size:clamp(22px,7vw,30px)}
+ .rr>span:first-child{grid-column:1/-1}
+}
+@media (max-width:420px){
+ .gaugew{flex-direction:column;align-items:flex-start;gap:6px}
+ .gaugew .gauge{width:150px}
+}
+@media (max-width:380px){
+ .wrap{padding:0 14px}
+ .h1{font-size:clamp(36px,11vw,42px)}
+ .h2{font-size:clamp(29px,9vw,34px)}
+ .big{font-size:clamp(38px,12.5vw,46px)}
+}
 </style>
 </head>
 <body>
@@ -796,7 +829,7 @@ s:{calls:'Calls per week',miss:'Calls you miss',job:'Average job value',book:'Mi
 leak:'Leaking out of your business every month',k1:'Missed jobs',k2:'Admin time',k3:'Recoverable',k4:'Arcane pays for itself in',days:'days',day:'day',never:'Not yet',
 chart:'Twelve months of waiting vs. switching',l1:'Cost of doing nothing',l2:'Your cost with Arcane, fee included',year:'Kept in your business in year one: ',
 cta:'Send this estimate on WhatsApp',mail:'Or by email',dl:['Missed jobs','Admin time'],
-assume:'Estimate, not a promise. Assumes Arcane catches 95% of the calls you miss today and removes 60% of repetitive admin, against a €1,500 monthly fee. Your audit replaces every assumption with your real numbers.'},
+assume:'Estimate, not a promise. Assumes Arcane catches 95% of the calls you miss today and removes 60% of repetitive admin, against a €749 monthly fee. Your audit replaces every assumption with your real numbers.'},
 build:{title:'If it is repetitive, it can be software.',sub:'Pick your trade, then add or remove modules. Watch your system stack up and see which parts of the business it covers.',
 your:'Your system',mods:'modules',base:'Arcane core',launch:'Indicative launch',weeks:'weeks',hours:'Admin hours back / week',replaces:'What it replaces',
 indic:'Indicative figures for a typical 5 to 20 person firm. The audit gives you exact ones.',axes:['Front office','Scheduling','Field work','Finance','Compliance','Insight']},
@@ -833,7 +866,7 @@ pr:[{h:'Your data stays yours',p:'Hosted in the EU, exportable at any time, no l
 shipped:'Systems we have already shipped',trk:'Our track record',trs:'systems shipped',see:'See the work',secs:['Healthcare','Building services','HVAC','Field services','Public sector','Office teams'],list:['A voice receptionist for a private clinic','An AI that reads a building-services firm’s entire archive and drafts contracts','A Slovak dictation app for a client’s office','A QR service and compliance app for HVAC technicians','Excel data parsing and validation for a public-sector body','Yours could be next.']},
 price:{title:'Simple pricing for serious systems',sub:'Priced like one office hire. Works like a whole back office, day and night. One monthly fee covers the build, hosting and every improvement after launch.',pt:'Our promise',pp:'If the system does not save the hours we agree in your blueprint within 90 days, we keep working on it at no extra cost until it does.',
 tiers:[{name:'Start here',price:'Free',desc:'Systems audit',items:['Workflow review, on site or remote','Leak report with your real numbers','A prioritised build plan you keep'],cta:'Book the audit'},
-{name:'Most firms',price:'€1,500 to 2,500 / month',desc:'Your operating system, built and run by us',items:['Custom build around your workflows','Hosting, security and support','New features as you grow','3-month minimum, then month to month'],cta:'Start with the audit'},
+{name:'Most firms',price:'€749 to 2,900 / month',desc:'Your operating system, built and run by us',items:['Custom build around your workflows','Hosting, security and support','New features as you grow','3-month minimum, then month to month'],cta:'Start with the audit'},
 {name:'Larger operations',price:'Quoted',desc:'Platform and multi-site',items:['Multi-site and multi-company rollouts','ERP and legacy system integrations','Dedicated engineering time'],cta:'Talk to us'}]},
 faq:{title:'Questions owners ask us',qs:[
 {q:'Do we have to replace the tools we use now?',y:'No',a:'We connect to your phone line, calendar, accounting and email wherever we can, and replace only what is slowing you down.'},
@@ -889,7 +922,7 @@ s:{calls:'Hovory za týždeň',miss:'Zmeškané hovory',job:'Priemerná hodnota 
 leak:'Toľko z vašej firmy uniká každý mesiac',k1:'Zmeškané zákazky',k2:'Administratíva',k3:'Získate späť',k4:'Arcane sa zaplatí za',days:'dní',day:'deň',days2:'dni',never:'Zatiaľ nie',
 chart:'12 mesiacov čakania vs. prechodu',l1:'Náklady nečinnosti',l2:'Vaše náklady s Arcane vrátane poplatku',year:'Zostane vo firme za prvý rok: ',
 cta:'Poslať odhad cez WhatsApp',mail:'Alebo e-mailom',dl:['Zmeškané zákazky','Administratíva'],
-assume:'Odhad, nie sľub. Predpokladá, že Arcane zachytí 95 % dnes zmeškaných hovorov a odstráni 60 % opakujúcej sa administratívy pri poplatku 1 500 € mesačne. Audit nahradí každý predpoklad vašimi skutočnými číslami.'},
+assume:'Odhad, nie sľub. Predpokladá, že Arcane zachytí 95 % dnes zmeškaných hovorov a odstráni 60 % opakujúcej sa administratívy pri poplatku 749 € mesačne. Audit nahradí každý predpoklad vašimi skutočnými číslami.'},
 build:{title:'Čo sa opakuje, môže byť softvér.',sub:'Vyberte odbor a pridajte alebo odoberte moduly. Sledujte, ako váš systém rastie a ktoré časti firmy pokrýva.',
 your:'Váš systém',mods:'modulov',base:'Jadro Arcane',launch:'Orientačné spustenie',weeks:'týždňov',hours:'Hodiny administratívy späť / týždeň',replaces:'Čo nahrádza',
 indic:'Orientačné čísla pre typickú firmu s 5 až 20 ľuďmi. Presné vám dá audit.',axes:['Recepcia','Plánovanie','Teréne','Financie','Povinnosti','Prehľad']},
@@ -926,7 +959,7 @@ pr:[{h:'Vaše dáta zostávajú vaše',p:'Uložené v EÚ, kedykoľvek exportova
 shipped:'Systémy, ktoré sme už dodali',trk:'Čo máme za sebou',trs:'dodaných systémov',see:'Pozrieť prácu',secs:['Zdravotníctvo','TZB','HVAC','Servisné firmy','Verejný sektor','Kancelárie'],list:['Hlasová recepčná pre súkromnú kliniku','AI, ktorá číta celý archív firmy z oblasti technických zariadení budov a pripravuje zmluvy','Slovenská diktovacia aplikácia pre kanceláriu klienta','Servisná QR aplikácia a register povinností pre HVAC technikov','Spracovanie a validácia dát z Excelu pre verejný sektor','Ďalší môže byť ten váš.']},
 price:{title:'Jednoduchý cenník pre poriadne systémy',sub:'Za cenu jedného človeka v kancelárii. Pracuje ako celá administratíva, vo dne v noci. Jeden mesačný poplatok pokrýva vývoj, hosting aj každé vylepšenie po spustení.',pt:'Náš sľub',pp:'Ak systém do 90 dní neušetrí hodiny, na ktorých sa dohodneme v pláne, pracujeme naň bez príplatku, kým ich neušetrí.',
 tiers:[{name:'Začnite tu',price:'Zadarmo',desc:'Audit systémov',items:['Prehľad procesov u vás alebo na diaľku','Správa o únikoch s vašimi číslami','Plán vývoja s prioritami, ktorý si nechávate'],cta:'Rezervovať audit'},
-{name:'Väčšina firiem',price:'1 500 až 2 500 € / mes.',desc:'Váš operačný systém, postavený a prevádzkovaný nami',items:['Vývoj na mieru vašim procesom','Hosting, bezpečnosť a podpora','Nové funkcie, ako rastiete','Minimálne 3 mesiace, potom mesačne'],cta:'Začať auditom'},
+{name:'Väčšina firiem',price:'749 až 2 900 € / mes.',desc:'Váš operačný systém, postavený a prevádzkovaný nami',items:['Vývoj na mieru vašim procesom','Hosting, bezpečnosť a podpora','Nové funkcie, ako rastiete','Minimálne 3 mesiace, potom mesačne'],cta:'Začať auditom'},
 {name:'Väčšie prevádzky',price:'Na ponuku',desc:'Platforma a viac prevádzok',items:['Nasadenie pre viac prevádzok a firiem','Prepojenie s ERP a staršími systémami','Vyhradený čas inžinierov'],cta:'Porozprávajme sa'}]},
 faq:{title:'Na čo sa nás majitelia pýtajú',qs:[
 {q:'Musíme nahradiť nástroje, ktoré dnes používame?',y:'Nie',a:'Kde sa dá, napojíme sa na vašu linku, kalendár, účtovníctvo a e-mail a nahradíme len to, čo vás brzdí.'},
@@ -1032,7 +1065,7 @@ function sliders(){$('#sliders').innerHTML=SL.map(d=>`<div class="srow"><label f
 SL.forEach(d=>{const i=$('#s-'+d.k);const set=()=>{i.style.setProperty('--p',((i.value-d.min)/(d.max-d.min)*100)+'%')};set();i.addEventListener('input',()=>{C[d.k]=+i.value;set();$('#v-'+d.k).textContent=unit(d.k,C[d.k]);calc()})})}
 let CV={};
 function calc(){
-const missed=C.calls*C.miss/100*4.33,lost=missed*C.book/100*C.job,admin=C.hours*4.33*C.rate,leak=lost+admin,recov=lost*.95+admin*.6,fee=1500,withA=Math.max(0,leak-recov+fee);
+const missed=C.calls*C.miss/100*4.33,lost=missed*C.book/100*C.job,admin=C.hours*4.33*C.rate,leak=lost+admin,recov=lost*.95+admin*.6,fee=749,withA=Math.max(0,leak-recov+fee);
 CV={lost,admin,leak,recov,withA,fee};
 tw($('#leak'),leak,fmt);tw($('#k1'),lost,fmt);tw($('#k2'),admin,fmt);tw($('#k3'),recov,fmt);
 const pay=recov>fee?Math.max(1,Math.round(fee/(recov/30.4))):null;
@@ -1162,7 +1195,7 @@ function rest(){
 $('#tlg').innerHTML=t.proc.steps.map(p=>`<div class="ph"><div class="glass phc spot"><small>${esc(p.when)}</small><b>${esc(p.name)}</b><p>${esc(p.text)}</p></div></div>`).join('');
 $('#pr').innerHTML=t.why.pr.map(p=>`<div class="glass pc spot"><b>${esc(p.h)}</b><p>${esc(p.p)}</p></div>`).join('');
 $('#trn').textContent=t.work.cards.length;$('#secs').innerHTML=t.why.secs.map(x=>'<span>'+esc(x)+'</span>').join('');
-$('#tiers').innerHTML=t.price.tiers.map((p,i)=>`<div class="glass tier spot ${i===1?'ft halo':''}"><small>${esc(p.name)}</small><div class="pz">${esc(p.price)}</div><p>${esc(p.desc)}</p><ul>${p.items.map(x=>'<li>'+esc(x)+'</li>').join('')}</ul><a class="btn ${i===1?'pri':'sec'} mag" href="#contact">${esc(p.cta)}</a></div>`).join('');
+$('#tiers').innerHTML=t.price.tiers.map((p,i)=>`<div class="glass tier spot ${i===1?'ft halo':''}"><small>${esc(p.name)}</small><div class="pz">${p.price.includes(' / ')?`<span class="amt">${esc(p.price.split(' / ')[0])}</span> <span class="per">/ ${esc(p.price.split(' / ')[1])}</span>`:esc(p.price)}</div><p>${esc(p.desc)}</p><ul>${p.items.map(x=>'<li>'+esc(x)+'</li>').join('')}</ul><a class="btn ${i===1?'pri':'sec'} mag" href="#contact">${esc(p.cta)}</a></div>`).join('');
 $('#faqs').innerHTML=t.faq.qs.map(f=>`<details><summary><span>${esc(f.q)}</span><em class="yn ${/^(No|Nie)$/.test(f.y)?'n':''}">${esc(f.y)}</em></summary><p><b>${esc(f.y)}.</b> ${esc(f.a)}</p></details>`).join('');
 $$('a.wa').forEach(a=>a.href='https://wa.me/421904224488?text='+encodeURIComponent(L==='sk'?'Dobrý deň, mám záujem o bezplatný audit systémov.':'Hello, I would like a free systems audit.'));$('#mailaudit').href='mailto:admin@arcane-equity.com?subject='+encodeURIComponent(L==='sk'?'Bezplatný audit systémov':'Free systems audit');
 }
