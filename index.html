@@ -264,9 +264,9 @@ input[type=range]::-moz-range-thumb{width:28px;height:28px;border:0;border-radiu
 .hm{display:grid;grid-template-columns:34px repeat(12,minmax(0,1fr));gap:4px;font-size:12px;color:#8E8E93;align-items:center}
 .hm i{display:block;aspect-ratio:1/1;border-radius:5px;background:#AF52DE;opacity:.06;transition:opacity .8s var(--ease)}
 .hm .hl{text-align:center;font-size:12px}
-.mix{display:flex;align-items:center;gap:16px}
+.mix{display:flex;align-items:center;gap:16px 20px;flex-wrap:wrap}
 .mix svg{width:130px;height:130px;flex:none}
-.mixl{display:grid;gap:8px;font-size:13px;color:#D1D1D6;white-space:nowrap}
+.mixl{display:grid;gap:8px;font-size:13px;color:#D1D1D6;white-space:nowrap;min-width:0}
 .mix svg{width:110px!important;height:110px!important}
 .mixl i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:8px}
 .dfeed{display:grid;gap:8px}
@@ -585,6 +585,7 @@ input[type=range]::-moz-range-thumb{width:28px;height:28px;border:0;border-radiu
 .lmenu button[aria-checked="true"] em{background:linear-gradient(90deg,#5AC8FA,#AF52DE,#FF375F,#FF9F0A);-webkit-background-clip:text;background-clip:text;color:transparent}
 @media (max-width:640px){.seg button{width:38px}.lmenu{right:-4px}}
 @media (max-width:370px){.navin{gap:8px}.navin .lk{font-size:14px;column-gap:4px}.seg button{width:36px}#lmore .chv{display:none}}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 </style>
 </head>
 <body>
